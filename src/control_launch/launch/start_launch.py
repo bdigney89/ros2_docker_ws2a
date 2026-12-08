@@ -8,7 +8,7 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     # Declare launch arguments
     robo_claw_config_file_arg = DeclareLaunchArgument(
-        'config_file',
+        'robo_claw_config_file',
         default_value=PathJoinSubstitution([
             FindPackageShare('roboclaw_driver'),
             'config',
@@ -36,14 +36,14 @@ def generate_launch_description():
         output='screen',
         emulate_tty=True
     )
-    
+
     # RoboClaw driver node
     roboclaw_driver_node = Node(
         package='roboclaw_driver',
         executable='roboclaw_driver_node',
         name='roboclaw_driver',
         parameters=[
-            LaunchConfiguration('config_file')
+            LaunchConfiguration('robo_claw_config_file')
         ],
         #remappings=[('/odom', '/sigyn/wheel_odom')
         #],
